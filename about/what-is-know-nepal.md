@@ -2,7 +2,7 @@
 
 Know Nepal is a digital platform focused on organizing, preserving, and making information about Nepal more accessible.
 
-The platform brings together information about different aspects of Nepal, including its geography, history, culture, destinations, wildlife, education, and healthcare.
+The platform brings together information about different aspects of Nepal, including its geography, history, culture, destinations, wildlife, education, healthcare, and economy.
 
 Rather than treating these areas as completely separate sources of information, Know Nepal aims to bring them together as part of one connected knowledge platform.
 
@@ -19,8 +19,9 @@ The platform is organized around several major areas of knowledge:
 - **Wildlife** — Information about Nepal's wildlife, flora, biodiversity, and protected areas.
 - **Education** — Information related to educational institutions, programs, examinations, and opportunities.
 - **Healthcare** — Information related to healthcare institutions and services.
+- **Economy** — Directories covering Nepal Rastra Bank-licensed banks and financial institutions, alongside technology companies with a meaningful presence in Nepal.
 
-These areas may continue to grow and evolve as the platform develops.
+These areas may continue to grow and evolve as the platform develops. The scope and completeness of individual directories can differ.
 
 ---
 
