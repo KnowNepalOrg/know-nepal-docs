@@ -2,9 +2,7 @@
 
 Public documentation for the **Know Nepal** project.
 
-Know Nepal is a digital knowledge platform focused on Nepal, providing
-structured information across different domains and allowing users to
-explore destinations and create personalized itineraries with Know Nepal AI.
+Know Nepal is a digital knowledge platform focused on Nepal. It organizes information across multiple knowledge domains and provides tools for exploring destinations and planning trips.
 
 ## Documentation
 
@@ -25,7 +23,7 @@ explore destinations and create personalized itineraries with Know Nepal AI.
 
 ### Domains
 
-Documentation for the knowledge domains supported by Know Nepal.
+Documentation for the knowledge domains currently represented in the platform:
 
 - [Geography](domains/geography.md)
 - [Education](domains/education.md)
@@ -34,6 +32,7 @@ Documentation for the knowledge domains supported by Know Nepal.
 - [History](domains/history.md)
 - [Wildlife](domains/wildlife.md)
 - [Healthcare](domains/healthcare.md)
+- [Economy](domains/economy.md)
 
 ### Development
 
@@ -68,8 +67,7 @@ The documentation follows a few simple principles:
 
 - Document the system as it currently exists.
 - Keep implementation details in the source repositories.
-- Clearly distinguish implemented, in-progress, planned, and historical
-  work.
+- Clearly distinguish implemented, in-progress, planned, and historical work.
 - Avoid documenting secrets, credentials, or private configuration.
 - Prefer accurate technical information over marketing language.
 - Update documentation when significant architectural decisions change.
@@ -78,43 +76,19 @@ The documentation follows a few simple principles:
 
 The Know Nepal project is organized across multiple repositories.
 
-The core development repository is currently private and contains the
-primary application implementation.
-
-Other project repositories may contain public documentation,
-infrastructure configuration, APIs, or other project components.
-
-This repository focuses on public technical documentation covering the
-project's architecture, domains, development practices, security,
-architectural decisions, and current status.
+The core development repository contains the primary application implementation. This public repository focuses on project-wide technical documentation covering the platform's purpose, architecture, domains, development practices, security, architectural decisions, and current status.
 
 ## Contribution & Development Access
 
-The core Know Nepal development repository is maintained separately
-from this public documentation repository and is currently private.
-
-Developers interested in contributing to Know Nepal can join the
-project community through the **Discord server** linked in the
-Know Nepal organization README.
-
-The Discord server is the primary place for contributors to connect,
-discuss the project, and learn about opportunities to contribute to the
-development of Know Nepal.
+The core development repository is maintained separately from this public documentation repository. Developers interested in contributing can connect with the Know Nepal community through the Discord server linked from the Know Nepal organization profile.
 
 ## Source of Truth
 
-The actual implementation and configuration remain the source of truth
-for the current state of the system.
-
-Documentation should describe that implementation rather than define
-functionality that does not yet exist.
+The actual implementation and configuration remain the source of truth for the current state of the system. Documentation should describe that implementation rather than define functionality that does not yet exist.
 
 ## Project
 
-**Know Nepal**
-
-A project focused on making structured knowledge about Nepal easier
-to explore and use.
+**Know Nepal** — A project focused on making structured knowledge about Nepal easier to explore and use.
 
 ---
 
