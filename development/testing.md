@@ -2,146 +2,84 @@
 
 ## Overview
 
-Testing is used to verify the correctness and reliability of Know Nepal
-as the platform evolves.
+Testing is used to verify the correctness and reliability of Know Nepal as the platform evolves. The project uses backend tests and frontend quality checks. The exact test configuration is defined in the source repository and CI workflow.
 
-The project uses multiple levels of testing to validate application
-logic, API behavior, persistence, and integration between components.
+## Continuous Integration
 
-The exact test configuration and commands are defined in the respective
-source repositories.
+The supplied GitHub Actions workflow (`.github/workflows/ci.yml`) runs separate backend and frontend jobs on pushes and pull requests targeting `main`, `develop`, and `development`.
 
----
+### Backend Job
+
+The backend job uses Java 21 and runs the Maven reactor verification command from the repository root:
+
+```bash
+mvn -B -ntp clean verify -fae
+```
+
+The workflow also prints available Surefire and Failsafe test-report summaries, including failure and error details.
+
+### Frontend Job
+
+The frontend job uses Node.js 22 and runs from `know-nepal-frontend/`:
+
+```bash
+npm ci
+npm run lint
+npm run typecheck
+npm run build
+```
+
+Before the production build, the workflow also checks that the `MONOLITH_URL` GitHub Actions variable is present and has a valid HTTP or HTTPS URL format.
 
 ## Testing Layers
 
-Know Nepal uses testing at different levels depending on the behavior
-being verified.
-
 ### Unit Tests
 
-Unit tests verify individual components in isolation.
-
-They are primarily used to test:
-
-- Business logic
-- Service behavior
-- Validation
-- Utility functions
-- Individual application components
-
-Unit tests should remain focused and avoid unnecessary dependencies on
-external systems.
-
----
+Unit tests verify individual components in isolation. They are useful for business logic, service behavior, validation, utility functions, and other focused behaviors.
 
 ### Integration Tests
 
-Integration tests verify that multiple application components work
-together correctly.
-
-They may be used to validate interactions between:
-
-- Controllers and services
-- Services and repositories
-- Application components and databases
-- Security and authenticated requests
-
-Integration tests are useful when behavior cannot be reliably verified
-through isolated unit tests.
-
----
+Integration tests verify that application components work together, including controller/service interactions, service/repository interactions, database persistence, and protected request behavior.
 
 ### API Tests
 
-API-level tests verify the behavior of REST endpoints.
-
-They can validate:
-
-- Request handling
-- Response status codes
-- Request and response data
-- Validation behavior
-- Authentication and authorization
-- Error responses
-
-API tests help ensure that the backend contract behaves as expected
-for frontend consumers.
-
----
+API-level tests verify request handling, response status codes, request and response data, validation, authentication, authorization, and error responses.
 
 ### Database Testing
 
-Database-related tests verify persistence behavior and interactions
-with PostgreSQL.
+Database-related tests verify persistence behavior and interactions with PostgreSQL. Tests that require a database should use isolated test databases or test infrastructure rather than development or production databases.
 
-Where integration testing requires a real database environment, the
-test environment should use isolated test databases or test
-infrastructure rather than development or production databases.
+### Testcontainers
 
----
+Some backend integration tests may use Testcontainers to provide isolated infrastructure. Docker must be available when running tests that depend on containers.
 
-## Test Organization
+## Economy Dataset Validation
 
-Tests should remain close to the code and responsibility they verify.
+The frontend source includes `scripts/validate-economy-data.mjs`, which checks Economy dataset structure and data-quality rules. It can also run self-tests that confirm invalid records are rejected and valid edge cases are accepted.
 
-Backend tests should follow the structure of the backend application,
-while frontend tests should follow the structure and tooling of the
-frontend application.
+In the supplied source snapshot, the validator passed 4,695 checks and 30/30 invalid-rule self-tests with Node.js 22.16.0 when invoked as follows:
 
-The source repositories remain the source of truth for the exact test
-directory structure.
+```bash
+node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/validate-economy-data.mjs --self-test
+```
 
----
-
-## Testcontainers
-
-Some backend integration tests may use **Testcontainers** to provide
-isolated infrastructure during testing.
-
-When Testcontainers-based tests are used, Docker must be available in
-the development environment.
-
-Tests that require external infrastructure should be clearly
-distinguished from tests that can run without it.
-
----
-
-## Testing Principles
-
-The project follows these general testing principles:
-
-- Test important application behavior rather than implementation
-  details.
-- Keep unit tests focused and isolated.
-- Use integration tests where component interaction matters.
-- Verify API contracts through API-level tests.
-- Keep test data isolated from development and production data.
-- Include security behavior in tests for protected operations.
-- Avoid unnecessary or duplicate tests.
-- Keep tests maintainable as the application evolves.
-
----
+**Current limitation:** `package.json` defines `npm run validate:data` without `--experimental-strip-types`. That configured command failed during this review with `ERR_UNKNOWN_FILE_EXTENSION` for an imported TypeScript file. The validator is not part of the supplied CI workflow. Fix the package command and add it to CI before treating Economy validation as a required automated check.
 
 ## Before Submitting Changes
 
-Before submitting a change, developers should:
+Developers should:
 
 1. Run the relevant tests for the modified component.
-2. Run broader tests when the change affects shared functionality.
+2. Run broader tests when a change affects shared functionality.
 3. Verify that new behavior has appropriate test coverage.
 4. Check that existing tests continue to pass.
-5. Ensure tests do not depend on production credentials or data.
-
-The exact commands for running the test suites should be taken from
-the corresponding source repository.
-
----
+5. Keep test data isolated from development and production data.
+6. Run the Economy validator after its package command has been made reliable, or use the working Node command above in the meantime.
 
 ## Related Documentation
 
 - [Development Setup](setup.md)
 - [Repository Structure](repository-structure.md)
-- [Conventions](conventions.md)
+- [Development Conventions](conventions.md)
 - [Backend Architecture](../architecture/backend.md)
-- [Security Overview](../security/overview.md)
+- [Data Architecture](../architecture/data.md)
