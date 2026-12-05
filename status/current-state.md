@@ -2,19 +2,13 @@
 
 ## Overview
 
-Know Nepal is an actively developed digital knowledge platform focused
-on structured information about Nepal.
+Know Nepal is an actively developed digital knowledge platform focused on structured information about Nepal.
 
-The platform currently combines a Next.js frontend with a Spring Boot
-backend and PostgreSQL-based domain data.
-
-The backend follows a modular monolith architecture.
-
----
+The supplied 4 December 2026 application snapshot combines a Next.js frontend with a Spring Boot backend and PostgreSQL-based domain data. The backend follows a modular monolith architecture.
 
 ## Application Architecture
 
-The current backend is organized into seven main domain modules:
+The backend is organized into seven domain modules:
 
 - Geography
 - Education
@@ -24,141 +18,82 @@ The current backend is organized into seven main domain modules:
 - Wildlife
 - Healthcare
 
-These domains operate within a single Spring Boot application while
-maintaining separate domain responsibilities.
+These domains run within one Spring Boot application while maintaining separate domain responsibilities and persistence configurations.
 
----
+The frontend currently exposes these domain areas and an additional Economy domain. Economy is frontend-managed and should not be counted as an eighth Spring Boot backend module.
 
 ## Frontend
 
-The frontend is built with:
+The supplied frontend snapshot uses:
 
-- Next.js
-- React
+- Next.js 16.4.3
+- React 19.2.4
 - TypeScript
+- Tailwind CSS
+- TanStack React Query
+- Axios
 
-It provides the web interface for exploring Know Nepal's content and
-interacting with platform functionality.
-
-The frontend communicates with the backend through REST APIs.
-
----
+The frontend provides the web interface for browsing the platform and interacting with backend-backed features. The Economy directory uses curated TypeScript data modules under `src/modules/economy/data/`.
 
 ## Backend
 
-The backend is built with:
+The supplied backend snapshot uses:
 
 - Java 21
-- Spring Boot
+- Spring Boot 4.0.7
 - Spring Security
-- JWT-based authentication
+- Spring Data JPA
+- Flyway
+- Caffeine
 
-The backend provides the application and business logic for the
-platform and exposes versioned REST APIs using the `/api/v1/` prefix.
-
----
+The backend exposes versioned REST APIs under the `/api/v1/` prefix. The Next.js configuration rewrites frontend `/api/*` requests to the backend URL configured through `MONOLITH_URL`.
 
 ## Data
 
-Know Nepal uses PostgreSQL for persistent domain data.
+PostgreSQL is used for persistent backend domain data. Each of the seven backend domains has its own persistence configuration and database boundary. Database schema changes are managed with Flyway migrations.
 
-Each major domain currently has its own PostgreSQL database and
-persistence configuration while remaining part of the same backend
-application.
+Economy data is currently stored in frontend TypeScript modules rather than a dedicated backend API or PostgreSQL database.
 
-Database schema changes are managed using Flyway migrations.
+The supplied Economy snapshot contains:
 
----
+- **104 bank and financial institution records**, based on NRB's list labelled as of Mid September 2026: 20 Class A, 17 Class B, 16 Class C, 50 Class D, and 1 infrastructure development bank.
+- **17 technology-company records**, curated for companies with a meaningful Nepal presence.
+
+Economy records include source and verification metadata. The bank directory is a dated source snapshot, not a live NRB integration; the technology-company list is curated and not exhaustive.
 
 ## Caching
 
-The backend uses **Caffeine** for application-level caching.
-
-Caching is used for selected frequently accessed operations to reduce
-repeated database queries.
-
----
+The backend uses Caffeine for application-level caching on selected frequently accessed operations.
 
 ## Security
 
-The backend uses Spring Security for authentication and authorization.
-
-JWT-based authentication is used for authenticated API requests.
-
-The backend is the authoritative security boundary for protected
-operations.
+The backend uses Spring Security for authentication and authorization. JWT-based authentication is used for authenticated API requests. The backend is the authoritative security boundary for protected operations.
 
 Security behavior continues to evolve as the project develops.
 
----
-
 ## AI Trip Planning
 
-Know Nepal includes an AI-assisted trip-planning capability.
+Know Nepal includes an AI-assisted trip-planning capability associated with destination and itinerary information. The exact implementation and availability may continue to evolve during development.
 
-The trip planner allows users to provide travel preferences and
-generate personalized itineraries using Know Nepal's destination and
-itinerary data.
+## Testing and CI
 
-The exact implementation and availability of AI functionality may
-continue to evolve during development.
+The supplied GitHub Actions workflow runs a backend Maven verification job and a frontend job using Node.js 22. The frontend job runs dependency installation, linting, TypeScript type checking, a `MONOLITH_URL` configuration check, and a production build.
 
----
-
-## Documentation
-
-The project maintains a dedicated public documentation repository,
-`know-nepal-docs`.
-
-The documentation covers:
-
-- Project scope
-- Architecture
-- Domain areas
-- Development
-- Security
-- Architectural decisions
-- Contribution guidelines
-- Project status
-
----
+The Economy dataset validator exists in the frontend source. In a review of this snapshot, it passed 4,695 checks and 30/30 invalid-rule self-tests when run with Node's experimental TypeScript type-stripping flag. The configured `npm run validate:data` command does not include that flag and failed in the review environment. The validator is not currently part of the supplied CI workflow.
 
 ## Current Development Status
 
-Know Nepal is in **active development**.
+Know Nepal is in **active development**. The architecture and functionality continue to evolve as features are implemented, tested, and refined. Some areas may be incomplete or undergoing changes.
 
-The architecture and functionality continue to evolve as new features
-are implemented, tested, and refined.
-
-Some areas of the system may be incomplete or undergoing changes.
-
-The source repositories remain the source of truth for the exact
-implementation state.
-
----
-
-## Known Evolution Areas
-
-The project continues to evolve in areas including:
-
-- Feature development across domain modules
-- Security and authorization hardening
-- Testing and integration validation
-- AI-assisted trip planning
-- Documentation
-- Deployment and infrastructure
-
-These areas should be treated according to their current
-implementation status rather than assumed to be complete.
-
----
+The source repositories remain the source of truth for the exact implementation state. The details and record counts above describe the supplied 4 December 2026 snapshot and should be rechecked after significant changes.
 
 ## Related Documentation
 
-- [Project Scope](../about/scope.md)
+- [Project Scope](../about/what-is-know-nepal.md)
 - [Architecture Overview](../architecture/overview.md)
 - [Backend Architecture](../architecture/backend.md)
 - [Frontend Architecture](../architecture/frontend.md)
 - [Data Architecture](../architecture/data.md)
+- [Economy Domain](../domains/economy.md)
 - [Security Overview](../security/overview.md)
 - [Roadmap](roadmap.md)
